@@ -1,0 +1,340 @@
+<mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+
+    <!-- ===== PAQUETE: models ===== -->
+    <mxCell id="pkg_models" value="models" style="swimlane;startSize=30;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+      <mxGeometry x="30" y="30" width="340" height="500" as="geometry" />
+    </mxCell>
+
+    <!-- Clase: Empleado -->
+    <mxCell id="cls_empleado" value="Empleado" style="swimlane;startSize=30;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="pkg_models">
+      <mxGeometry x="20" y="50" width="300" height="200" as="geometry" />
+    </mxCell>
+    <mxCell id="emp_attrs" value="- _id: int&#xa;- cedula: str&#xa;- nombre: str&#xa;- sueldo: float&#xa;+ valor_hora: float  «property»" style="text;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" vertex="1" parent="cls_empleado">
+      <mxGeometry x="0" y="30" width="300" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="emp_sep1" value="" style="line;strokeColor=#d6b656;" vertex="1" parent="cls_empleado">
+      <mxGeometry x="0" y="110" width="300" height="10" as="geometry" />
+    </mxCell>
+    <mxCell id="emp_methods" value="+ validate(): bool&#xa;+ to_dict(): dict&#xa;+ from_dict(data): Empleado  «static»" style="text;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" vertex="1" parent="cls_empleado">
+      <mxGeometry x="0" y="120" width="300" height="70" as="geometry" />
+    </mxCell>
+
+    <!-- Clase: TipoPermiso -->
+    <mxCell id="cls_tipo" value="TipoPermiso" style="swimlane;startSize=30;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="pkg_models">
+      <mxGeometry x="20" y="270" width="300" height="185" as="geometry" />
+    </mxCell>
+    <mxCell id="tipo_attrs" value="- _id: int&#xa;- descripcion: str&#xa;- remunerado: bool&#xa;+ remunerado_str: str  «property»" style="text;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" vertex="1" parent="cls_tipo">
+      <mxGeometry x="0" y="30" width="300" height="70" as="geometry" />
+    </mxCell>
+    <mxCell id="tipo_sep" value="" style="line;strokeColor=#d6b656;" vertex="1" parent="cls_tipo">
+      <mxGeometry x="0" y="100" width="300" height="10" as="geometry" />
+    </mxCell>
+    <mxCell id="tipo_methods" value="+ validate(): bool&#xa;+ to_dict(): dict&#xa;+ from_dict(data): TipoPermiso  «static»" style="text;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" vertex="1" parent="cls_tipo">
+      <mxGeometry x="0" y="110" width="300" height="65" as="geometry" />
+    </mxCell>
+
+    <!-- ===== PAQUETE: controllers ===== -->
+    <mxCell id="pkg_ctrl" value="controllers" style="swimlane;startSize=30;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+      <mxGeometry x="440" y="30" width="370" height="720" as="geometry" />
+    </mxCell>
+
+    <!-- Clase: EmpleadoController -->
+    <mxCell id="cls_emp_ctrl" value="EmpleadoController" style="swimlane;startSize=30;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="pkg_ctrl">
+      <mxGeometry x="20" y="50" width="330" height="200" as="geometry" />
+    </mxCell>
+    <mxCell id="ec_attrs" value="DATA_FILE: str = &quot;data/empleados.json&quot;&#xa;- db: JsonManager&#xa;- empleados: list" style="text;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" vertex="1" parent="cls_emp_ctrl">
+      <mxGeometry x="0" y="30" width="330" height="55" as="geometry" />
+    </mxCell>
+    <mxCell id="ec_sep" value="" style="line;strokeColor=#82b366;" vertex="1" parent="cls_emp_ctrl">
+      <mxGeometry x="0" y="85" width="330" height="10" as="geometry" />
+    </mxCell>
+    <mxCell id="ec_methods" value="+ create(...): bool&#xa;+ read(): list&#xa;+ update(id): bool&#xa;+ delete(id): bool&#xa;+ find_by_id(id): Empleado&#xa;+ find_by_cedula(cedula): Empleado&#xa;- _cedula_existe(cedula): bool" style="text;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" vertex="1" parent="cls_emp_ctrl">
+      <mxGeometry x="0" y="95" width="330" height="95" as="geometry" />
+    </mxCell>
+
+    <!-- Clase: TipoPermisoController -->
+    <mxCell id="cls_tipo_ctrl" value="TipoPermisoController" style="swimlane;startSize=30;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="pkg_ctrl">
+      <mxGeometry x="20" y="270" width="330" height="200" as="geometry" />
+    </mxCell>
+    <mxCell id="tc_attrs" value="DATA_FILE: str = &quot;data/tipos_permisos.json&quot;&#xa;TIPOS_PREDEFINIDOS: list  «class»&#xa;- db: JsonManager&#xa;- tipos: list" style="text;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" vertex="1" parent="cls_tipo_ctrl">
+      <mxGeometry x="0" y="30" width="330" height="65" as="geometry" />
+    </mxCell>
+    <mxCell id="tc_sep" value="" style="line;strokeColor=#82b366;" vertex="1" parent="cls_tipo_ctrl">
+      <mxGeometry x="0" y="95" width="330" height="10" as="geometry" />
+    </mxCell>
+    <mxCell id="tc_methods" value="+ create(...): bool&#xa;+ read(): list&#xa;+ update(id): bool&#xa;+ delete(id): bool&#xa;+ find_by_id(id): TipoPermiso&#xa;- _cargar_tipos_predefinidos()" style="text;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" vertex="1" parent="cls_tipo_ctrl">
+      <mxGeometry x="0" y="105" width="330" height="85" as="geometry" />
+    </mxCell>
+
+    <!-- Clase: PermisoController -->
+    <mxCell id="cls_perm_ctrl" value="PermisoController" style="swimlane;startSize=30;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="pkg_ctrl">
+      <mxGeometry x="20" y="490" width="330" height="210" as="geometry" />
+    </mxCell>
+    <mxCell id="pc_attrs" value="DATA_FILE: str = &quot;data/permisos.json&quot;&#xa;- db: JsonManager&#xa;- permisos: list" style="text;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" vertex="1" parent="cls_perm_ctrl">
+      <mxGeometry x="0" y="30" width="330" height="55" as="geometry" />
+    </mxCell>
+    <mxCell id="pc_sep" value="" style="line;strokeColor=#82b366;" vertex="1" parent="cls_perm_ctrl">
+      <mxGeometry x="0" y="85" width="330" height="10" as="geometry" />
+    </mxCell>
+    <mxCell id="pc_methods" value="+ create(...): bool&#xa;+ read(): list&#xa;+ update(id): bool  «no-op»&#xa;+ delete(id): bool&#xa;+ find_by_id(id): Permiso&#xa;+ get_permisos_por_empleado(id): list&#xa;+ get_permisos_por_tipo(id): list" style="text;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" vertex="1" parent="cls_perm_ctrl">
+      <mxGeometry x="0" y="95" width="330" height="105" as="geometry" />
+    </mxCell>
+
+    <!-- ===== PAQUETE: core ===== -->
+    <mxCell id="pkg_core" value="core" style="swimlane;startSize=30;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+      <mxGeometry x="900" y="30" width="370" height="760" as="geometry" />
+    </mxCell>
+
+    <!-- Clase: CrudInterface -->
+    <mxCell id="cls_crud" value="«interface»&#xa;CrudInterface" style="swimlane;startSize=40;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=3;" vertex="1" parent="pkg_core">
+      <mxGeometry x="20" y="50" width="330" height="165" as="geometry" />
+    </mxCell>
+    <mxCell id="crud_methods" value="«abstract» + create(*args, **kwargs): bool&#xa;«abstract» + read(): List&#xa;«abstract» + update(id, *args, **kwargs): bool&#xa;«abstract» + delete(id): bool&#xa;«abstract» + find_by_id(id): Optional" style="text;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" vertex="1" parent="cls_crud">
+      <mxGeometry x="0" y="40" width="330" height="115" as="geometry" />
+    </mxCell>
+
+    <!-- Clase: ValidationMixin -->
+    <mxCell id="cls_val" value="«mixin»&#xa;ValidationMixin" style="swimlane;startSize=40;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=3;" vertex="1" parent="pkg_core">
+      <mxGeometry x="20" y="235" width="330" height="210" as="geometry" />
+    </mxCell>
+    <mxCell id="val_methods" value="+ validate_not_empty(value, field): bool&#xa;+ validate_positive_number(value, field): bool&#xa;+ validate_cedula_ecuador(cedula): bool&#xa;+ validate_text_only(value, field): bool&#xa;+ validate_salary_range(sueldo): bool&#xa;+ validate_not_future_date(date_str): bool&#xa;+ validate_fechas(desde, hasta): bool&#xa;+ validate_tipo_permiso(tipo): bool" style="text;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" vertex="1" parent="cls_val">
+      <mxGeometry x="0" y="40" width="330" height="160" as="geometry" />
+    </mxCell>
+
+    <!-- Clase: LogMixin -->
+    <mxCell id="cls_log" value="«mixin»&#xa;LogMixin" style="swimlane;startSize=40;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=3;" vertex="1" parent="pkg_core">
+      <mxGeometry x="20" y="465" width="330" height="140" as="geometry" />
+    </mxCell>
+    <mxCell id="log_methods" value="+ log_success(message)&#xa;+ log_error(message)&#xa;+ log_warning(message)&#xa;+ log_info(message)" style="text;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" vertex="1" parent="cls_log">
+      <mxGeometry x="0" y="40" width="330" height="90" as="geometry" />
+    </mxCell>
+
+    <!-- Clase: JsonManager -->
+    <mxCell id="cls_json" value="JsonManager" style="swimlane;startSize=30;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="pkg_core">
+      <mxGeometry x="20" y="625" width="330" height="115" as="geometry" />
+    </mxCell>
+    <mxCell id="json_attrs" value="- filename: str" style="text;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" vertex="1" parent="cls_json">
+      <mxGeometry x="0" y="30" width="330" height="25" as="geometry" />
+    </mxCell>
+    <mxCell id="json_sep" value="" style="line;strokeColor=#b85450;" vertex="1" parent="cls_json">
+      <mxGeometry x="0" y="55" width="330" height="10" as="geometry" />
+    </mxCell>
+    <mxCell id="json_methods" value="+ load(): List[dict]&#xa;+ save(data): bool&#xa;+ generate_id(): int" style="text;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" vertex="1" parent="cls_json">
+      <mxGeometry x="0" y="65" width="330" height="40" as="geometry" />
+    </mxCell>
+
+    <!-- ===== PAQUETE: views ===== -->
+    <mxCell id="pkg_views" value="views" style="swimlane;startSize=30;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+      <mxGeometry x="440" y="780" width="370" height="160" as="geometry" />
+    </mxCell>
+
+    <!-- Clase: Menu -->
+    <mxCell id="cls_menu" value="Menu" style="swimlane;startSize=30;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;" vertex="1" parent="pkg_views">
+      <mxGeometry x="20" y="50" width="330" height="90" as="geometry" />
+    </mxCell>
+    <mxCell id="menu_methods" value="+ ejecutar()&#xa;+ menu_empleados()&#xa;+ menu_tipos_permiso()&#xa;+ menu_permisos()" style="text;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" vertex="1" parent="cls_menu">
+      <mxGeometry x="0" y="30" width="330" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- ===== CLASE: Permiso (fuera de models porque es más grande) ===== -->
+    <mxCell id="cls_permiso" value="Permiso" style="swimlane;startSize=30;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="30" y="570" width="340" height="220" as="geometry" />
+    </mxCell>
+    <mxCell id="perm_attrs" value="- _id: int&#xa;- id_empleado: int&#xa;- id_tipo_permiso: int&#xa;- fecha_desde: str&#xa;- fecha_hasta: str&#xa;- tipo: str  (D/H)&#xa;- tiempo: float" style="text;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" vertex="1" parent="cls_permiso">
+      <mxGeometry x="0" y="30" width="340" height="105" as="geometry" />
+    </mxCell>
+    <mxCell id="perm_sep" value="" style="line;strokeColor=#d6b656;" vertex="1" parent="cls_permiso">
+      <mxGeometry x="0" y="135" width="340" height="10" as="geometry" />
+    </mxCell>
+    <mxCell id="perm_methods" value="+ validate(): bool&#xa;+ calcular_descuento(sueldo, remunerado): float&#xa;+ to_dict(): dict&#xa;+ from_dict(data): Permiso  «static»" style="text;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;" vertex="1" parent="cls_permiso">
+      <mxGeometry x="0" y="145" width="340" height="65" as="geometry" />
+    </mxCell>
+
+    <!-- ===== CLASE: main ===== -->
+    <mxCell id="cls_main" value="main.py" style="swimlane;startSize=30;fillColor=#647687;strokeColor=#314354;fontColor=#ffffff;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="440" y="970" width="370" height="90" as="geometry" />
+    </mxCell>
+    <mxCell id="main_methods" value="+ mostrar_carga()&#xa;+ main()" style="text;align=left;verticalAlign=top;spacingLeft=4;fontSize=11;fontColor=#ffffff;" vertex="1" parent="cls_main">
+      <mxGeometry x="0" y="30" width="370" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- ===== RELACIONES ===== -->
+
+    <!-- Empleado hereda ValidationMixin -->
+    <mxCell id="rel1" style="edgeStyle=orthogonalEdgeStyle;dashed=1;endArrow=open;endFill=0;strokeColor=#b85450;" edge="1" source="cls_empleado" target="cls_val" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="rel1_lbl" value="«uses»" style="edgeLabel;fontSize=10;align=center;" vertex="1" connectable="0" parent="rel1">
+      <mxGeometry relative="0.5" as="geometry" />
+    </mxCell>
+
+    <!-- TipoPermiso hereda ValidationMixin -->
+    <mxCell id="rel2" style="edgeStyle=orthogonalEdgeStyle;dashed=1;endArrow=open;endFill=0;strokeColor=#b85450;" edge="1" source="cls_tipo" target="cls_val" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Permiso hereda ValidationMixin -->
+    <mxCell id="rel3" style="edgeStyle=orthogonalEdgeStyle;dashed=1;endArrow=open;endFill=0;strokeColor=#b85450;" edge="1" source="cls_permiso" target="cls_val" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- EmpleadoController implements CrudInterface -->
+    <mxCell id="rel4" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=0;strokeColor=#b85450;dashed=1;" edge="1" source="cls_emp_ctrl" target="cls_crud" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="rel4_lbl" value="«implements»" style="edgeLabel;fontSize=10;" vertex="1" connectable="0" parent="rel4">
+      <mxGeometry relative="0.5" as="geometry" />
+    </mxCell>
+
+    <!-- TipoPermisoController implements CrudInterface -->
+    <mxCell id="rel5" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=0;strokeColor=#b85450;dashed=1;" edge="1" source="cls_tipo_ctrl" target="cls_crud" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- PermisoController implements CrudInterface -->
+    <mxCell id="rel6" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=0;strokeColor=#b85450;dashed=1;" edge="1" source="cls_perm_ctrl" target="cls_crud" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- EmpleadoController uses LogMixin y ValidationMixin -->
+    <mxCell id="rel7" style="edgeStyle=orthogonalEdgeStyle;dashed=1;endArrow=open;endFill=0;strokeColor=#b85450;" edge="1" source="cls_emp_ctrl" target="cls_log" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="rel8" style="edgeStyle=orthogonalEdgeStyle;dashed=1;endArrow=open;endFill=0;strokeColor=#b85450;" edge="1" source="cls_emp_ctrl" target="cls_val" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- PermisoController uses LogMixin y ValidationMixin -->
+    <mxCell id="rel9" style="edgeStyle=orthogonalEdgeStyle;dashed=1;endArrow=open;endFill=0;strokeColor=#b85450;" edge="1" source="cls_perm_ctrl" target="cls_log" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="rel10" style="edgeStyle=orthogonalEdgeStyle;dashed=1;endArrow=open;endFill=0;strokeColor=#b85450;" edge="1" source="cls_perm_ctrl" target="cls_val" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- TipoPermisoController uses LogMixin y ValidationMixin -->
+    <mxCell id="rel11" style="edgeStyle=orthogonalEdgeStyle;dashed=1;endArrow=open;endFill=0;strokeColor=#b85450;" edge="1" source="cls_tipo_ctrl" target="cls_log" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="rel12" style="edgeStyle=orthogonalEdgeStyle;dashed=1;endArrow=open;endFill=0;strokeColor=#b85450;" edge="1" source="cls_tipo_ctrl" target="cls_val" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Controllers usan JsonManager -->
+    <mxCell id="rel13" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;endFill=0;strokeColor=#82b366;" edge="1" source="cls_emp_ctrl" target="cls_json" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="rel14" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;endFill=0;strokeColor=#82b366;" edge="1" source="cls_tipo_ctrl" target="cls_json" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="rel15" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;endFill=0;strokeColor=#82b366;" edge="1" source="cls_perm_ctrl" target="cls_json" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Controllers crean/usan models -->
+    <mxCell id="rel16" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;endFill=0;strokeColor=#d6b656;" edge="1" source="cls_emp_ctrl" target="cls_empleado" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="rel17" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;endFill=0;strokeColor=#d6b656;" edge="1" source="cls_tipo_ctrl" target="cls_tipo" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="rel18" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;endFill=0;strokeColor=#d6b656;" edge="1" source="cls_perm_ctrl" target="cls_permiso" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- PermisoController referencia a EmpleadoController y TipoPermisoController -->
+    <mxCell id="rel19" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;endFill=0;strokeColor=#82b366;dashed=1;" edge="1" source="cls_perm_ctrl" target="cls_emp_ctrl" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="rel19_lbl" value="verifica empleado" style="edgeLabel;fontSize=10;" vertex="1" connectable="0" parent="rel19">
+      <mxGeometry relative="0.5" as="geometry" />
+    </mxCell>
+    <mxCell id="rel20" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;endFill=0;strokeColor=#82b366;dashed=1;" edge="1" source="cls_perm_ctrl" target="cls_tipo_ctrl" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="rel20_lbl" value="verifica tipo" style="edgeLabel;fontSize=10;" vertex="1" connectable="0" parent="rel20">
+      <mxGeometry relative="0.5" as="geometry" />
+    </mxCell>
+
+    <!-- EmpleadoController verifica permisos al eliminar -->
+    <mxCell id="rel21" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;endFill=0;strokeColor=#82b366;dashed=1;" edge="1" source="cls_emp_ctrl" target="cls_perm_ctrl" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="625" y="340" />
+          <mxPoint x="625" y="600" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="rel21_lbl" value="verifica al eliminar" style="edgeLabel;fontSize=10;" vertex="1" connectable="0" parent="rel21">
+      <mxGeometry relative="0.5" as="geometry" />
+    </mxCell>
+
+    <!-- Menu usa Controllers -->
+    <mxCell id="rel22" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;endFill=0;strokeColor=#9673a6;" edge="1" source="cls_menu" target="cls_emp_ctrl" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="rel23" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;endFill=0;strokeColor=#9673a6;" edge="1" source="cls_menu" target="cls_tipo_ctrl" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="rel24" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;endFill=0;strokeColor=#9673a6;" edge="1" source="cls_menu" target="cls_perm_ctrl" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- main.py crea Menu -->
+    <mxCell id="rel25" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;endFill=0;strokeColor=#314354;" edge="1" source="cls_main" target="cls_menu" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="rel25_lbl" value="crea y ejecuta" style="edgeLabel;fontSize=10;" vertex="1" connectable="0" parent="rel25">
+      <mxGeometry relative="0.5" as="geometry" />
+    </mxCell>
+
+    <!-- ===== LEYENDA ===== -->
+    <mxCell id="leyenda" value="Leyenda" style="swimlane;startSize=25;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="1310" y="30" width="230" height="200" as="geometry" />
+    </mxCell>
+    <mxCell id="ley1" value="" style="endArrow=block;endFill=0;dashed=1;strokeColor=#b85450;" edge="1" parent="leyenda">
+      <mxGeometry x="20" y="55" width="70" height="0" relative="0" as="geometry">
+        <mxPoint x="20" y="55" as="sourcePoint"/><mxPoint x="90" y="55" as="targetPoint"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="ley1l" value="«implements»" style="text;fontSize=11;" vertex="1" parent="leyenda">
+      <mxGeometry x="95" y="47" width="120" height="20" as="geometry" />
+    </mxCell>
+    <mxCell id="ley2" value="" style="endArrow=open;endFill=0;dashed=1;strokeColor=#b85450;" edge="1" parent="leyenda">
+      <mxGeometry relative="0" as="geometry">
+        <mxPoint x="20" y="85" as="sourcePoint"/><mxPoint x="90" y="85" as="targetPoint"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="ley2l" value="«uses» (mixin/core)" style="text;fontSize=11;" vertex="1" parent="leyenda">
+      <mxGeometry x="95" y="77" width="130" height="20" as="geometry" />
+    </mxCell>
+    <mxCell id="ley3" value="" style="endArrow=open;endFill=0;strokeColor=#82b366;" edge="1" parent="leyenda">
+      <mxGeometry relative="0" as="geometry">
+        <mxPoint x="20" y="115" as="sourcePoint"/><mxPoint x="90" y="115" as="targetPoint"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="ley3l" value="usa / instancia" style="text;fontSize=11;" vertex="1" parent="leyenda">
+      <mxGeometry x="95" y="107" width="130" height="20" as="geometry" />
+    </mxCell>
+    <mxCell id="ley4" value="" style="endArrow=open;endFill=0;strokeColor=#d6b656;" edge="1" parent="leyenda">
+      <mxGeometry relative="0" as="geometry">
+        <mxPoint x="20" y="145" as="sourcePoint"/><mxPoint x="90" y="145" as="targetPoint"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="ley4l" value="crea / convierte" style="text;fontSize=11;" vertex="1" parent="leyenda">
+      <mxGeometry x="95" y="137" width="130" height="20" as="geometry" />
+    </mxCell>
+    <mxCell id="ley5" value="" style="endArrow=open;endFill=0;strokeColor=#9673a6;" edge="1" parent="leyenda">
+      <mxGeometry relative="0" as="geometry">
+        <mxPoint x="20" y="175" as="sourcePoint"/><mxPoint x="90" y="175" as="targetPoint"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="ley5l" value="vista → controller" style="text;fontSize=11;" vertex="1" parent="leyenda">
+      <mxGeometry x="95" y="167" width="130" height="20" as="geometry" />
+    </mxCell>
+
+  </root>
+</mxGraphModel>

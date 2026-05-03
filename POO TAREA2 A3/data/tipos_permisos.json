@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "descripcion": "Vacaciones",
+    "remunerado": true
+  },
+  {
+    "id": 2,
+    "descripcion": "Permiso médico",
+    "remunerado": true
+  },
+  {
+    "id": 3,
+    "descripcion": "Maternidad/Paternidad",
+    "remunerado": true
+  },
+  {
+    "id": 4,
+    "descripcion": "Luto",
+    "remunerado": true
+  },
+  {
+    "id": 5,
+    "descripcion": "Asunto personal",
+    "remunerado": false
+  },
+  {
+    "id": 6,
+    "descripcion": "Llegada tarde",
+    "remunerado": false
+  },
+  {
+    "id": 7,
+    "descripcion": "Salida temprana",
+    "remunerado": false
+  },
+  {
+    "id": 8,
+    "descripcion": "Estudio",
+    "remunerado": true
+  },
+  {
+    "id": 9,
+    "descripcion": "Trámite personal",
+    "remunerado": false
+  },
+  {
+    "id": 10,
+    "descripcion": "Emergencia familiar",
+    "remunerado": false
+  },
+  {
+    "id": 11,
+    "descripcion": "ENFERMEDAD",
+    "remunerado": true
+  }
+]
